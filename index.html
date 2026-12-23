@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<title>Nouvel Arsenal V1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Mobile d'abord : les styles de base visent le téléphone.
+   Tablette dès 700px, bureau dès 1100px. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0e13;
+  --card: #151921;
+  --inset: #1b212c;
+  --line: #2f3746;
+  --text: #dde1ea;
+  --strong: #f4f5fa;
+  --muted: #a0a8b8;
+  --amber: #f0a030;
+  --amber-line: #80602c;
+  --amber-bg: #221f1c;
+  --gold: #f7ca78;
+  --cyan: #6fd0e6;
+  --display: Anton, Impact, "Arial Narrow", sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --pad: 16px;
+  --nav-h: 56px;
+  --tools-h: 64px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 var(--body);
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--strong); }
+strong { color: var(--strong); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: max(var(--pad), env(safe-area-inset-left));
+  padding-right: max(var(--pad), env(safe-area-inset-right));
+}
+
+/* Couverture */
+.cover {
+  padding-top: calc(28px + env(safe-area-inset-top));
+  padding-bottom: 32px;
+}
+.cover .mono { font: 12px/1.5 var(--mono); color: var(--muted); }
+.cover h1 {
+  margin: 28px 0 20px;
+  font-size: clamp(4rem, 21vw, 8.5rem);
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.cover h1::after {
+  content: "";
+  display: block;
+  width: 45%;
+  max-width: 260px;
+  height: 4px;
+  margin-top: 18px;
+  background: var(--amber);
+}
+.cover .intro { max-width: 34em; color: var(--muted); }
+.cover .meta { margin-top: 20px; }
+
+/* Navigation : barre du bas au pouce, barre du haut sur bureau */
+.nav {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 0;
+  background: #10141b;
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav ul { display: flex; list-style: none; max-width: 720px; margin: 0 auto; }
+.nav li { flex: 1 1 auto; }
+.nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--nav-h);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-top: 3px solid transparent;
+}
+.nav a[aria-current] { color: var(--amber); border-top-color: var(--amber); }
+
+/* Sections */
+section { padding-top: 40px; scroll-margin-top: 0; }
+.arsenal section { padding-top: 28px; scroll-margin-top: var(--tools-h); }
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  border-bottom: 3px solid var(--amber);
+}
+.head h2 { font-size: clamp(1.75rem, 7.5vw, 2.5rem); line-height: 1.25; text-transform: uppercase; }
+.head span { font: 13px var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* Règles */
+.rules { display: grid; gap: 32px; }
+.rules > * { min-width: 0; }
+.rules p + p { margin-top: 14px; }
+.rules h3 { color: var(--amber); font-size: 1.4rem; line-height: 1.3; margin-bottom: 12px; }
+.formula {
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--strong);
+  font-weight: 600;
+}
+.steps { margin-top: 14px; padding-left: 20px; }
+.steps li { margin-top: 8px; }
+.steps li::marker { color: var(--amber); }
+.outcome { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.outcome div { padding: 8px 12px; background: var(--inset); }
+.outcome dt { font-size: 14px; color: var(--muted); }
+.outcome dd { font-weight: 700; color: var(--strong); }
+.effects { background: var(--card); border-top: 2px solid var(--amber); }
+.effects div { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.effects dt { font-weight: 700; color: var(--strong); }
+
+/* Recherche et tri */
+.arsenal { margin-top: 40px; }
+.tools {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.tools .wrap { display: flex; gap: 8px; align-items: center; height: var(--tools-h); }
+.tools input, .tools select {
+  height: 44px;
+  min-width: 0;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 12px;
+  font-size: 16px; /* en dessous, iOS zoome à la saisie */
+}
+.tools input { flex: 1 1 auto; width: 0; }
+.tools input::placeholder { color: var(--muted); opacity: 1; }
+.tools select { flex: 0 0 auto; width: 136px; }
+.status { padding-top: 16px; color: var(--muted); }
+.status button {
+  min-height: 44px;
+  padding: 0 14px;
+  margin-left: 8px;
+  background: none;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  cursor: pointer;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Fiches */
+.grid { display: grid; gap: 20px; }
+.card {
+  position: relative;
+  min-width: 0;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--amber);
+  scroll-margin-top: calc(var(--tools-h) + 12px);
+  container-type: inline-size;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 24px;
+  height: 24px;
+  border: solid var(--amber);
+  border-width: 0 3px 3px 0;
+  pointer-events: none;
+}
+.id { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 14px; align-items: center; }
+.id img { display: block; width: 100%; height: auto; aspect-ratio: 180 / 93; object-fit: cover; background: #445a70; }
+.id.noimg { grid-template-columns: 1fr; }
+.power + .power { margin-top: 8px; }
+.ref { font: 12px var(--mono); color: var(--muted); }
+.card h3 { font-size: 1.4rem; line-height: 1.25; overflow-wrap: break-word; }
+.type { color: var(--cyan); font-size: 15px; line-height: 1.35; }
+.price { margin-top: 2px; font: 700 18px/1.4 var(--mono); color: var(--gold); }
+.price small { font-size: 12px; color: var(--muted); }
+
+.stats {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1px;
+  margin-top: 14px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.stats div { padding: 7px 10px; background: var(--inset); }
+.stats dt { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.stats dd { font-weight: 700; line-height: 1.35; color: var(--strong); }
+.stats .impact dd { color: var(--amber); }
+.stats.solo { grid-template-columns: 1fr; }
+@container (min-width: 400px) {
+  .stats:not(.solo) { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 3px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.3;
+}
+button.tag {
+  color: var(--strong);
+  cursor: pointer;
+  text-decoration: underline dotted var(--amber) 2px;
+  text-underline-offset: 4px;
+}
+.charged { margin-top: 14px; padding: 12px; background: var(--amber-bg); border: 1px solid var(--amber-line); }
+.charged h4 { margin: 0; font-size: 15px; line-height: 1.4; color: var(--amber); }
+.charged .stats { margin-top: 8px; }
+.charged .stats div { background: #1b1a17; }
+.charged .tag { border-color: var(--amber-line); }
+.power { margin-top: 14px; padding: 12px; background: var(--inset); }
+.desc { margin-top: 14px; font-size: 15px; font-style: italic; color: var(--muted); }
+
+/* Rappel de règle */
+dialog {
+  width: 100%;
+  max-width: 560px;
+  margin: auto auto 0;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--amber);
+}
+dialog::backdrop { background: rgb(4 6 9 / .72); }
+dialog h2 { font-size: 1.6rem; line-height: 1.3; margin-bottom: 8px; }
+dialog button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 20px;
+  background: var(--amber);
+  border: 0;
+  color: #17120a;
+  font-weight: 700;
+  cursor: pointer;
+}
+footer { padding-top: 40px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
+
+@media (min-width: 700px) {
+  :root { --pad: 28px; }
+  .cover { padding-top: 48px; padding-bottom: 48px; }
+  .nav a { font-size: 15px; }
+  .rules { grid-template-columns: 1fr 1fr; gap: 36px 32px; }
+  .rules .full { grid-column: 1 / -1; }
+  .rules .lead { max-width: 70ch; }
+  .effects div { display: grid; grid-template-columns: 190px 1fr; gap: 16px; }
+  /* Maçonnerie : le script donne à chaque fiche sa hauteur en rangées de 4px */
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; grid-auto-rows: 4px; }
+  .card { align-self: start; }
+  .tools input { max-width: 460px; }
+  .tools select { width: 170px; margin-left: auto; }
+  dialog { margin: auto; }
+}
+@media (min-width: 1100px) {
+  body { padding-bottom: 0; }
+  .nav { position: sticky; inset: 0 0 auto; border: 0; border-bottom: 1px solid var(--line); }
+  .nav a { border-top: 0; border-bottom: 3px solid transparent; }
+  .nav a[aria-current] { border-bottom-color: var(--amber); }
+  .nav a:hover { color: var(--strong); }
+  .tools { top: calc(var(--nav-h) + 1px); }
+  section { scroll-margin-top: var(--nav-h); }
+  .arsenal section { scroll-margin-top: calc(var(--nav-h) + var(--tools-h)); }
+  .card { scroll-margin-top: calc(var(--nav-h) + var(--tools-h) + 12px); }
+}
+@media (min-width: 1250px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="cover wrap">
+  <p class="mono">Knight · Arc de développement · Alban</p>
+  <h1>Nouvel<br>Arsenal</h1>
+  <p class="intro">Règles de Surcharge du SCA, nouveaux effets, 2 modules et 29 armes disponibles à l’achat dans l’Arche.</p>
+  <p class="mono meta">Vladivostok, catalogue d’armement<br>Rév. V1 · Déc. 2026 · Usage MJ</p>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <ul>
+    <li><a href="#regles">Règles</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#distance">Distance</a></li>
+    <li><a href="#melee">Mêlée</a></li>
+    <li><a href="#epaule">Épaule</a></li>
+    <li><a href="#boucliers">Boucliers</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="regles" class="wrap">
+    <div class="head"><h2>Nouvelles règles</h2></div>
+    <div class="rules">
+      <div class="full lead">
+        <p>Vladivostok est un écosystème quasi fermé. Si cela implique un rationnement et une grande inflation des prix de tout type de ressource, cela rime également avec efficacité forcée. Les forces en présence utilisent alors des munitions et armements spécialisés, plus coûteux mais remarquablement efficaces contre les cibles blindées, légion à Vladivostok.</p>
+        <p>Les chevaliers ainsi qu’une majeure partie des PNJ présents durant cet arc ont alors un nouveau score : le <strong>SCA</strong> (Système de Contrôle d’Aplomb). Il représente la capacité d’une armure (méta-armure, exosquelette, mécha, etc.) à encaisser des attaques. Lorsque le SCA surcharge, le porteur perd momentanément le contrôle de son armure, similairement à l’effet Choc.</p>
+        <p>Toutes les armes disponibles à l’achat dans l’Arche ont désormais un score d’<strong>Impact</strong> qui remplit la jauge de <strong>SCA</strong> de la cible. Une jauge pleine provoque une <strong>surcharge</strong>.</p>
+      </div>
+      <div>
+        <h3>Surcharge du SCA</h3>
+        <p class="formula">SCA d’un héros = Endurance × 6 + dizaine des PA max</p>
+        <ul class="steps">
+          <li>Chaque attaque qui touche ajoute son Impact à la jauge de la cible.</li>
+          <li>Jauge pleine : jet d’Endurance surpassant 15 − dizaine des PA max.
+            <dl class="outcome">
+              <div><dt>Réussite</dt><dd>Choc 1</dd></div>
+              <div><dt>Échec</dt><dd>Choc 2</dd></div>
+            </dl>
+          </li>
+          <li>Les dégâts sont <strong>doublés</strong> sur la prochaine attaque subie.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lire une fiche</h3>
+        <p>Les armes dotées de l’effet Chargement ont un second profil, l’<strong>attaque chargée</strong>, détaillé sous leurs effets. Les prix sont en crédits.</p>
+        <p>Touchez un effet souligné en pointillés pour relire sa règle.</p>
+      </div>
+      <div class="full">
+        <h3>Nouveaux effets</h3>
+        <dl class="effects" id="effects"></dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="arsenal" id="arsenal">
+    <div class="tools" role="search">
+      <div class="wrap">
+        <label class="sr" for="q">Rechercher une arme, un type ou un effet</label>
+        <input id="q" type="search" placeholder="Arme, type, effet" autocomplete="off" enterkeyhint="search">
+        <label class="sr" for="sort">Trier les armes</label>
+        <select id="sort">
+          <option value="">Catalogue</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+        </select>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="status" id="status" role="status" hidden></p>
+      <div id="sections"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">Nouvel Arsenal · V1</footer>
+
+<dialog id="rule" aria-labelledby="rule-title">
+  <h2 id="rule-title"></h2>
+  <p id="rule-text"></p>
+  <form method="dialog"><button>Fermer</button></form>
+</dialog>
+
+<script>
+/* ============ DONNÉES : tout le catalogue se modifie ici ============
+   stats  : [portée, dégâts, violence, impact]
+   fx     : effets, séparés par " / "
+   charge : profil et effets de l'attaque chargée (facultatif)
+   prix   : nombre de crédits, ou un texte ("Relique")
+   pouvoir: règle propre à la fiche, un texte ou une liste de textes
+   img, stats et fx sont facultatifs (les modules n'en ont pas)      */
+const EFFETS = {
+  "Chargement": "Dépense une action de déplacement pour charger l’arme et profiter du second profil. Une arme de mêlée demande tout le tour de l’utilisateur pour être chargée.",
+  "Refroidissement": "Après avoir utilisé l’arme, l’utilisateur doit attendre X tours avant de la réutiliser.",
+  "Autonome": "L’arme tire automatiquement sur la cible pendant X tours, sans coût d’action supplémentaire.",
+  "Ciblage": "Permet de toucher jusqu’à X cibles différentes au choix du porteur ; les dés de dégâts sont divisés par X sur chaque cible.",
+  "Guidage": "Ajoute X réussites automatiques au jet d’attaque."
+};
+
+const SECTIONS = [
+  { id: "modules", titre: "Modules", armes: [
+    { ref: "MOD-01", nom: "Système de tir avancé", type: "Module", prix: 15000,
+      pouvoir: [
+        "Le porteur peut tirer avec deux armes d’extension différentes en même temps, sans malus (Ambidextrie et Akimbo sans pénalité).",
+        "Tirer avec une arme d’épaule en plus des armes d’extension se fait en ambidextrie (−1 dé)."
+      ],
+      desc: "Un assistant de visée qui compense le recul et synchronise la cadence de tir, quel que soit le type d’arme à feu." },
+    { ref: "MOD-02", nom: "Système d’avantage critique", type: "Module", prix: 25000,
+      pouvoir: "Lorsque le porteur surcharge le SCA d’une cible, il peut immédiatement l’attaquer avec une arme de l’extension de corps à corps ou d’épaule pour 8 points d’énergie (sans attaque chargée).",
+      desc: "Un analyseur de combat qui détecte l’instant où l’adversaire perd son aplomb et déclenche la riposte avant qu’il ne se reprenne." }
+  ]},
+  { id: "distance", titre: "Armes à main (distance)", armes: [
+    { ref: "DST-01", nom: "DF-ET-09 TAI-YANG-SHOU", type: "Lanceur d’explosifs", prix: 21000, img: "02_-_DF-ET-09_TAI-YANG-SHOU.webp",
+      stats: ["Courte", "4D6", "6D6 + 8", "8D6"], fx: "Dispersion 6 / Fureur / Refroidissement 2",
+      desc: "Ressemblant à un bouclier, cette arme est en réalité une catapulte projetant des centaines de petits explosifs sur une large zone." },
+    { ref: "DST-02", nom: "HG-004 DUCKETT", type: "Pistolet lourd", prix: 3500, img: "15_-_HG-004_DUCKETT.webp",
+      stats: ["Moyenne", "4D6 + 10 + Tir", "2", "4D6"], fx: "Précision / Akimbo",
+      desc: "Pistolet lourd au canon très long, ce modèle augmente considérablement la vitesse terminale de ses munitions en échange d’un recul accru." },
+    { ref: "DST-03", nom: "HML-G2 HYDRA", type: "Lance-missiles multiple", prix: 8000, img: "43_-_HML-G2-P19MLT-04.webp",
+      stats: ["Longue", "6D6 + 6", "4D6", "4D6"], fx: "Artillerie / Guidage 3",
+      desc: "Un lance-missiles multiple portable à une main pour les exosquelettes, la capacité de multi-lock a dû être abandonnée." },
+    { ref: "DST-04", nom: "MAJESTIC", type: "Bazooka", prix: 12000, img: "20_-_MAJESTIC.webp",
+      stats: ["Longue", "7D6 + 10", "3D6", "8D6"], fx: "Refroidissement 2",
+      desc: "Bazooka simple de construction et fiable en tout environnement." },
+    { ref: "DST-05", nom: "LR-036 CURTIS", type: "Fusil linéaire", prix: 6500, img: "02_-_LR-036_CURTIS.webp",
+      stats: ["Longue", "4D6 + 3 + Tir", "1D6", "4D6"], fx: "Précision / Perce Armure 20 / Chargement",
+      charge: { stats: ["Lointaine", "6D6 + 10 + Tir", "2", "6D6"], fx: "Précision / Perce Armure 40" },
+      desc: "Un fusil particulier qui accélère les projectiles grâce à la propulsion électromagnétique. Charger l’arme accroît davantage la vitesse des projectiles, ce qui augmente, par conséquent, les dégâts infligés." },
+    { ref: "DST-06", nom: "RF-024 TURNER", type: "Fusil d’assaut", prix: 5500, img: "04_-_RF-024_TURNER.webp",
+      stats: ["Longue", "4D6 + 10", "5D6 + 10", "4D6"], fx: "Ultraviolence / Barrage 4 / Tir en rafale",
+      desc: "Fusil d’assaut standard de l’US Army pour ses troupes mécanisées à exosquelette. Très aimé des débutants comme des vétérans aguerris." },
+    { ref: "DST-07", nom: "MAJ-200 RANSETSU", type: "Fusil de précision intermédiaire", prix: 10500, img: "01_-_MA-J-200_RANSETSU-RF.webp",
+      stats: ["Longue", "4D6 + 10 + Tir", "2D6", "5D6"], fx: "Précision",
+      desc: "Fusil de précision semi-automatique du Nodachi, la lunette a été retirée pour être directement connectée à l’ATH du soldat." },
+    { ref: "DST-08", nom: "MG-014 LUDLOW", type: "Mitraillette", prix: 4500, img: "07_-_MG-014_LUDLOW.webp",
+      stats: ["Courte", "3D6 + 6", "8D6", "2D6"], fx: "Ultraviolence / Barrage 3 / Akimbo",
+      desc: "Dispose d’une excellente cadence de tir, mais manque un peu de puissance de feu lorsqu’elle est utilisée seule. Elle excelle dans les configurations « double détente », que ce soit en utilisant deux exemplaires de cette arme ou en l’associant à une autre." },
+    { ref: "DST-09", nom: "DF-GA-08 HU BEN", type: "Mitrailleuse Gatling", prix: 17000, img: "10_-_DF-GA-08_HU-BEN.webp",
+      stats: ["Moyenne", "6D6 + 10", "5D6", "6D6"], fx: "Fureur / Barrage 5 / Refroidissement 2",
+      desc: "La reine des armes de suppression, conventionnellement attachée au-dessous d’un hélicoptère de combat. Elle peut cracher un rideau de plomb en un clignement de cil." },
+    { ref: "DST-10", nom: "SG-027 ZIMMERMAN", type: "Fusil à pompe", prix: 11500, img: "12_-_SG-027_ZIMMERMAN.webp",
+      stats: ["Courte", "5D6 + 12", "3D6", "6D6"], fx: "Choc 2",
+      desc: "Fusil à pompe lourd conçu pour une écrasante supériorité en un tir. Il utilise de larges munitions spécialisées ultra-denses." },
+    { ref: "DST-11", nom: "MA-E-211 SAMPU", type: "Pistolet à rafale", prix: 7300, img: "16_-_MA-E-211_Sampu.webp",
+      stats: ["Courte", "3D6", "3D6", "4D6"], fx: "Tir en rafale / Akimbo",
+      desc: "Pistolet à rafale standard des officiers du Nodachi. Ne possède pas de balistique extraordinaire mais est aimé pour sa légèreté et sa puissance d’arrêt due à son mode de tir en rafale." },
+    { ref: "DST-12", nom: "44-142 KARASAWA", type: "Fusil laser multi-énergie", prix: 37700, img: "40_-_44-142_KRSV.webp",
+      stats: ["Longue", "4D6 + 6", "3D6", "2D6"], fx: "Lumière 4 / Ignore CdF / Anti-Anathème / Chargement",
+      charge: { stats: ["Longue", "7D6 + 10", "6D6 + 10", "5D6"], fx: "Lumière 4 / Ignore CdF / Anti-Anathème / Dispersion 3" },
+      desc: "Fusil laser multi-énergie expérimental du Nodachi. Il combine laser et plasma dans un seul tir." },
+    { ref: "DST-13", nom: "VE-66LRB ZEUS", type: "Fusil laser lourd", prix: 23500, img: "32_-_VE-66LRB.webp",
+      stats: ["Longue", "6D6 + 6", "1D6", "3D6"], fx: "Lumière 4 / Ignore CdF / Anti-Anathème / Chargement",
+      charge: { stats: ["Lointaine", "10D6 + 10", "2D6", "6D6"], fx: "Lumière 4 / Ignore CdF / Anti-Anathème / Refroidissement 2" },
+      desc: "Fusil laser lourd normalement monté sur véhicule, c’est en réalité la fusion de deux fusils laser moyens tirant en harmonie." },
+    { ref: "DST-14", nom: "WUERGER/66E", type: "Fusil à dispersion laser", prix: 14700, img: "33_-_WUERGER-66E.webp",
+      stats: ["Courte", "4D6 + 6", "3D6", "2D6"], fx: "Lumière 2 / Ignore CdF / Anti-Anathème / Chargement",
+      charge: { stats: ["Contact", "9D6 + 6 + Combat", "1D6", "7D6"], fx: "Lumière 2 / Ignore CdF / Anti-Anathème / Refroidissement 2" },
+      desc: "Un fusil à tir multiple laser miniaturisé. Originellement dérivé d’un outil de découpe à haute énergie, il conserve cette philosophie par son mode chargé délivrant un intense mais bref faisceau laser à très courte portée." }
+  ]},
+  { id: "melee", titre: "Armes à main (mêlée)", armes: [
+    { ref: "MEL-01", nom: "PB-033M PILE-BUNKER", type: "Bélier à pieu", prix: 18500, img: "01_-_PB-033M_ASHMEAD.webp",
+      stats: ["Contact", "6D6 + Force × 2", "1", "6D6"], fx: "Lestée / Perce Armure 40 / Chargement",
+      charge: { stats: ["Contact", "10D6 + 10 + Force × 2", "1D6", "9D6"], fx: "Lestée / Perce Armure 60 / Refroidissement 2 / Choc 2" },
+      desc: "Cette arme transperce sa cible à l’aide d’un imposant pieu en acier, l’anéantissant par la pure force physique. Armez le mécanisme pour préparer le percuteur, ce qui permet de porter des attaques renforcées par des dégâts explosifs." },
+    { ref: "MEL-02", nom: "Vvc-770LB POSEIDON", type: "Lame laser", prix: 21000, img: "06_-_Vvc-770LB.webp",
+      stats: ["Contact", "6D6 + Force + Dextérité", "4D6", "4D6"], fx: "Orfèvrerie / Ignore CdF / Lumière 4 / Chargement",
+      charge: { stats: ["Contact", "7D6 + 10 + Force + Dextérité", "8D6 + 6", "6D6"], fx: "Orfèvrerie / Ignore CdF / Lumière 4 / Refroidissement 2 / Ultraviolence" },
+      desc: "Le contrôle avancé du laser permet d’effectuer de puissantes attaques tranchantes énergétiques. Chargez l’arme pour accroître la puissance du laser, ce qui permet de réaliser un enchaînement balayant toute la zone environnante." },
+    { ref: "MEL-03", nom: "IA-C01W2 MOONLIGHT", type: "Lame d’onde lumineuse", prix: 34300, img: "11_-_IA-C01W2_MOONLIGHT.webp",
+      stats: ["Courte", "5D6 + 3 + Savoir + Dextérité", "4D6 + 6", "4D6"], fx: "Génie (Savoir) / Ignore CdF / Lumière 6 / Anti-Anathème / Chargement",
+      charge: { stats: ["Courte", "8D6 + Savoir + Dextérité", "6D6 + 6", "6D6"], fx: "Génie (Savoir) / Ignore CdF / Lumière 6 / Anti-Anathème / Refroidissement 2 / Dispersion 6" },
+      desc: "Lame à ondes lumineuses mise au point il y a longtemps par l’Institut de recherche de Vladivostok. Elle associe les technologies laser et d’impulsion pour accompagner les attaques tranchantes d’ondes lumineuses. Une charge permet d’en accroître la puissance, générant ainsi des ondes lumineuses plus vastes." },
+    { ref: "MEL-04", nom: "IA-C01W2 ML-REDSHIFT", type: "Lame d’onde lumineuse", prix: "Relique", img: "12_-_IA-C01W7_ML-REDSHIFT.webp",
+      stats: ["Courte", "5D6 + 10 + Hargne + Dextérité", "4D6 + 6", "4D6"], fx: "Drainante (Hargne) / Chargement",
+      charge: { stats: ["Courte", "8D6 + 10 + Hargne + Dextérité", "6D6 + 6", "6D6"], fx: "Drainante (Hargne) / Refroidissement 2 / Dispersion 6 / Parasitage 2" },
+      desc: "Basée sur la MOONLIGHT, cette arme intègre les propriétés extraordinairement instables de l’Ambre pour renforcer ses attaques." },
+    { ref: "MEL-05", nom: "HI-32 HARMONY", type: "Lame à impulsion", prix: 34300, img: "10_-_HI-32_BU-TT_A.webp",
+      stats: ["Contact", "6D6 + Force + Dextérité", "3D6", "5D6"], fx: "Orfèvrerie / Silencieux / Destructeur / Chargement",
+      charge: { stats: ["Contact", "8D6 + 10 + Force + Dextérité", "5D6", "8D6"], fx: "Orfèvrerie / Silencieux / Destructeur / Refroidissement 2 / Ignore CdF" },
+      desc: "Assène des attaques tranchantes fondées sur des oscillations à haute fréquence, idéales pour trancher tout type de blindage. Chargez l’attaque pour en accroître la puissance et asséner des coups à l’oscillation intense." }
+  ]},
+  { id: "epaule", titre: "Armes d’épaule", armes: [
+    { ref: "EPL-01", nom: "DF-GA-09 SHAO-WEI", type: "Canon Gatling", prix: 22000, img: "DF-GA-09_SHAO-WEI.webp",
+      stats: ["Moyenne", "5D6 + 6", "4D6", "4D6"], fx: "Ultraviolence / Barrage 5 / Refroidissement 2 / Autonome 2",
+      desc: "Canon Gatling allégé pour l’utilisation sur épaule ou support léger, cette arme met une grande emphase sur la facilité d’utilisation à travers son système d’acquisition des cibles et de tir autonome." },
+    { ref: "EPL-02", nom: "SONGBIRDS", type: "Lance-grenades double", prix: 18200, img: "03_-_SONGBIRDS.webp",
+      stats: ["Moyenne", "6D6", "7D6 + 10", "8D6"], fx: "Ultraviolence / Dispersion 3 / Tir en rafale",
+      desc: "Canon à grenades compact à double canon. Sa taille réduite diminue sa puissance explosive, mais la configuration à double canon permet, dans une certaine mesure, de pallier ce problème." },
+    { ref: "EPL-03", nom: "EARSHOT", type: "Canon lourd", prix: 30300, img: "02_-_EARSHOT.webp",
+      stats: ["Longue", "8D6 + 10", "6D6", "8D6"], fx: "Choc 1 / Dispersion 3 / Refroidissement 2",
+      desc: "Canon lourd haut de gamme, sa puissance exceptionnelle et son rayon d’action frôlent l’excès, rendant sa manipulation ardue ; il n’en séduit pas moins les mercenaires par sa force destructrice considérable." },
+    { ref: "EPL-04", nom: "VP-60LCS ARTEMIS", type: "Canon laser", prix: 14700, img: "05_-_VP-60LCS.webp",
+      stats: ["Lointaine", "6D6 + 10 + Tir", "2D6", "3D6"], fx: "Précision / Ignore CdF / Anti-Anathème / Lumière 4",
+      desc: "Une version agrandie du fusil laser des Vectors Harpies, conçue pour délivrer un seul tir puissant." },
+    { ref: "EPL-05", nom: "VP-60LCD HADES", type: "Canon laser à diffusion", prix: 21500, img: "07_-_VP-60LCD.webp",
+      stats: ["Courte", "4D6 + 10", "4D6", "3D6"], fx: "Ignore CdF / Anti-Anathème / Lumière 4 / Chargement",
+      charge: { stats: ["Moyenne", "8D6 + 10", "6D6 + 10", "6D6"], fx: "Ignore CdF / Anti-Anathème / Lumière 4 / Dispersion 4 / Choc 2 / Refroidissement 2" },
+      desc: "Proche de la philosophie du fusil à pompe, cette arme tire plusieurs lasers dans un cône général. Cependant, la technologie de diffusion laser peut être inversée et donc concentrer un seul tir explosif." },
+    { ref: "EPL-06", nom: "BML-G2 HELLFIRE", type: "Lance-missiles", prix: 11100, img: "13_-_BML-G2_P03MLT-06.webp",
+      stats: ["Lointaine", "6D6 + 6", "4D6", "4D6"], fx: "Artillerie / Guidage 3 / Ciblage 3",
+      desc: "Lance-missiles ×6 standard, sa force réside dans sa polyvalence. Il est efficace dans tout type d’engagement et peut être monté facilement sur de nombreux supports." },
+    { ref: "EPL-07", nom: "Vvc-706VPM DEMETER", type: "Lance-missiles plasma vertical", prix: 31000, img: "33_-_Vvc-70VMP.webp",
+      stats: ["Longue", "4D6", "6D6 + 10", "3D6"], fx: "Artillerie / Guidage 3 / Ciblage 3 / Dégâts continus 6 / Anti-Anathème / Lumière 4",
+      desc: "Les explosions de plasma en hauteur permettent de contourner les abris ou autres dispositifs de défense." },
+    { ref: "EPL-08", nom: "EL-PW-01 TRUENO", type: "Lance-missile cinétique", prix: 27100, img: "30_-_EL-PW-01_TRUENO.webp",
+      stats: ["Longue", "7D6 + 6 + Tir", "2D6", "6D6"], fx: "Précision / Guidage 1 / Ignore Armure / Refroidissement 2",
+      desc: "Tire à grande vitesse des projectiles en forme de pieu qui percent le blindage de la cible. Il s’agit de projectiles non explosifs qui reposent sur une puissance cinétique brute." }
+  ]},
+  { id: "boucliers", titre: "Boucliers (épaule)", armes: [
+    { ref: "BCL-01", nom: "VP-61PS ASPIS", type: "Bouclier à champ de force rapide", prix: 12300, img: "01_-_VP-61PS.webp",
+      stats: ["Contact"], fx: "Refroidissement 2",
+      pouvoir: "Lorsque le porteur est sur le point de subir une attaque, un jet de Dextérité ou de Technique difficulté (6-10) permet d’absorber la moitié des dégâts et de l’impact, voire l’intégralité des dégâts.",
+      desc: "Ce bouclier offre une excellente atténuation des dégâts. Juste après son déploiement, il bénéficie d’une phase durant laquelle sa capacité de protection est accrue, lui permettant de neutraliser les tirs entrants." },
+    { ref: "BCL-02", nom: "VP-61PB AEGIS", type: "Bouclier à champ de force défensif", prix: 10000, img: "04_-_VP-61PB.webp",
+      stats: ["Contact"], fx: "Refroidissement 3",
+      pouvoir: "Lorsque le bouclier est actif, il absorbe la moitié des dégâts et de l’impact reçus. En contrepartie, le porteur ne peut plus utiliser l’arme d’épaule ou de bras du même côté que le bouclier, ni d’arme à deux mains.",
+      desc: "Contrairement à son confrère, ce bouclier est conçu pour être déployé longuement durant le combat, échangeant une partie de son armement contre une protection accrue." }
+  ]}
+];
+
+/* ============ AFFICHAGE ============ */
+const $ = s => document.querySelector(s);
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").toLowerCase();
+const LABELS = ["Portée", "Dégâts", "Violence", "Impact"];
+
+const stats = v => `<dl class="stats${v.length === 1 ? " solo" : ""}">${v.map((x, i) =>
+  `<div${i === 3 ? ' class="impact"' : ""}><dt>${LABELS[i]}</dt><dd>${x.replace(/ × /g, "\u00a0×\u00a0").replace(/\+ /g, "+\u00a0")}</dd></div>`).join("")}</dl>`;
+
+const tags = fx => `<ul class="tags">${fx.split(" / ").map(f =>
+  `<li>${EFFETS[f.replace(/ \d+$/, "")] ? `<button type="button" class="tag" data-fx="${f}">${f}</button>` : `<span class="tag">${f}</span>`}</li>`).join("")}</ul>`;
+
+const prix = p => typeof p === "number"
+  ? `${String(p).replace(/\B(?=(\d{3})+$)/g, "\u00a0")} <small>CR</small>` : p;
+
+const card = a => `<article class="card" id="${a.ref}">
+  <div class="id${a.img ? "" : " noimg"}">
+    ${a.img ? `<img src="images/${a.img}" alt="" width="180" height="93" loading="lazy">` : ""}
+    <div><p class="ref">${a.ref}</p><h3>${a.nom}</h3><p class="type">${a.type}</p><p class="price">${prix(a.prix)}</p></div>
+  </div>
+  ${a.stats ? stats(a.stats) : ""}
+  ${[a.pouvoir || []].flat().map(t => `<p class="power">${t}</p>`).join("")}
+  ${a.fx ? tags(a.fx) : ""}
+  ${a.charge ? `<div class="charged"><h4>Attaque chargée</h4>${stats(a.charge.stats)}${tags(a.charge.fx)}</div>` : ""}
+  <p class="desc">${a.desc}</p>
+</article>`;
+
+$("#effects").innerHTML = Object.entries(EFFETS).map(([n, t]) =>
+  `<div><dt>${n}${n === "Chargement" ? "" : " (X)"}</dt><dd>${t}</dd></div>`).join("");
+
+$("#sections").innerHTML = SECTIONS.map(s => `<section id="${s.id}">
+  <div class="head"><h2>${s.titre}</h2><span></span></div>
+  <div class="grid">${s.armes.map(card).join("")}</div></section>`).join("");
+
+const items = SECTIONS.flatMap(s => s.armes.map((a, i) => ({
+  a, i, section: s.id, el: document.getElementById(a.ref),
+  text: norm([a.ref, a.nom, a.type, a.fx, a.pouvoir, a.stats?.[0], a.charge && a.charge.fx + " attaque chargee " + a.charge.stats[0]].flat().filter(Boolean).join(" "))
+})));
+
+/* Maçonnerie sur tablette et bureau */
+const wide = matchMedia("(min-width: 700px)");
+const place = el => { el.style.gridRowEnd = wide.matches ? `span ${Math.ceil((el.offsetHeight + 20) / 4)}` : ""; };
+const ro = new ResizeObserver(es => es.forEach(e => place(e.target)));
+items.forEach(x => { place(x.el); ro.observe(x.el); });
+wide.addEventListener("change", () => items.forEach(x => place(x.el)));
+
+/* Recherche et tri */
+const q = $("#q"), sort = $("#sort"), status = $("#status");
+function update() {
+  const terms = norm(q.value).split(/\s+/).filter(Boolean);
+  const dir = sort.value === "desc" ? -1 : 1;
+  let total = 0;
+  for (const s of SECTIONS) {
+    const sec = document.getElementById(s.id);
+    const list = items.filter(x => x.section === s.id);
+    list.sort((x, y) => {
+      if (!sort.value) return x.i - y.i;
+      const nx = typeof x.a.prix === "number", ny = typeof y.a.prix === "number";
+      if (nx !== ny) return nx ? -1 : 1; // sans prix : toujours en dernier
+      return (nx ? (x.a.prix - y.a.prix) * dir : 0) || x.i - y.i;
+    });
+    let n = 0;
+    for (const x of list) {
+      const ok = terms.every(t => x.text.includes(t));
+      x.el.hidden = !ok;
+      n += ok;
+      sec.querySelector(".grid").append(x.el);
+    }
+    sec.hidden = !n;
+    sec.querySelector(".head span").textContent = `${n} réf.`;
+    total += n;
+  }
+  status.hidden = !terms.length;
+  status.innerHTML = terms.length
+    ? `${total ? `${total} résultat${total > 1 ? "s" : ""}` : "Aucun résultat."}<button type="button">Effacer</button>` : "";
+}
+const toTop = () => { if ($("#arsenal").getBoundingClientRect().top < 0) $("#arsenal").scrollIntoView({ behavior: "instant" }); };
+q.addEventListener("input", () => { update(); toTop(); });
+q.addEventListener("keydown", e => { if (e.key === "Enter") q.blur(); });
+sort.addEventListener("change", () => { update(); toTop(); });
+status.addEventListener("click", e => { if (e.target.closest("button")) { q.value = ""; update(); q.focus(); } });
+update();
+
+/* Navigation : section courante, et retour au catalogue complet si la cible est filtrée */
+const links = [...document.querySelectorAll(".nav a")];
+links.forEach(l => l.addEventListener("click", () => {
+  if ($(l.hash).hidden) { q.value = ""; update(); }
+}));
+function spy() {
+  const line = innerHeight * 0.35;
+  let cur = null;
+  for (const l of links) {
+    const s = $(l.hash);
+    if (!s.hidden && s.getBoundingClientRect().top <= line) cur = l;
+  }
+  links.forEach(l => l === cur ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"));
+}
+addEventListener("scroll", spy, { passive: true });
+addEventListener("resize", spy);
+spy();
+
+/* Rappel de règle au toucher d'un effet */
+const dlg = $("#rule");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fx]");
+  if (b) {
+    const [, name, x] = b.dataset.fx.match(/^(.*?)(?: (\d+))?$/);
+    $("#rule-title").textContent = b.dataset.fx;
+    let t = EFFETS[name];
+    if (x) t = t.replace(/\bX\b/g, x);
+    if (x === "1") t = t.replace("1 réussites automatiques", "1 réussite automatique");
+    $("#rule-text").textContent = t;
+    dlg.showModal();
+  } else if (e.target === dlg) {
+    const r = dlg.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) dlg.close();
+  }
+});
+</script>
+</body>
+</html>
